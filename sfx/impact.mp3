@@ -1,0 +1,1 @@
+{"detail":{"type":"authentication_error","code":"unauthorized","message":"The API key you used is missing the permission sound_generation to execute this operation.","status":"missing_permissions","request_id":"8fca9d184b19d86ca1318ce5d2fb05b2"}}

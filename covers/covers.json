@@ -1,0 +1,92 @@
+[
+ {
+  "n": 1,
+  "total": 4,
+  "out": "cover_1_MOOD.png",
+  "img": "A/01900.jpg",
+  "kick": "Сауна внутри",
+  "title": "Дача<br><span>MOOD</span>",
+  "tags": [
+   [
+    "3 спальни",
+    "bed-double"
+   ],
+   [
+    "Банкетный зал",
+    "utensils"
+   ],
+   [
+    "Wi‑Fi",
+    "wifi"
+   ]
+  ]
+ },
+ {
+  "n": 2,
+  "total": 4,
+  "out": "cover_2_MOOD_tour.png",
+  "img": "B/01450.jpg",
+  "kick": "Тур по дому",
+  "title": "Дача<br><span>MOOD</span>",
+  "tags": [
+   [
+    "Бассейн",
+    "waves"
+   ],
+   [
+    "Мангал",
+    "flame"
+   ],
+   [
+    "3 спальни",
+    "bed-double"
+   ]
+  ]
+ },
+ {
+  "n": 3,
+  "total": 4,
+  "out": "cover_3_sauna_pool.png",
+  "img": "C/0219/00350.jpg",
+  "kick": "Сауна и бассейн",
+  "title": "Дача<br><span>с сауной</span>",
+  "size": 132,
+  "tags": [
+   [
+    "Бассейн",
+    "waves"
+   ],
+   [
+    "Спальня",
+    "bed-double"
+   ],
+   [
+    "Кухня",
+    "cooking-pot"
+   ]
+  ]
+ },
+ {
+  "n": 4,
+  "total": 4,
+  "out": "cover_4_Norak.png",
+  "img": "E/0292/00800.jpg",
+  "kick": "Вид с балкона",
+  "title": "Дача<br><span>в Нуреке</span>",
+  "size": 128,
+  "tags": [
+   [
+    "Бильярд",
+    "circle-dot"
+   ],
+   [
+    "Сауна",
+    "flame"
+   ],
+   [
+    "Банкетный зал",
+    "utensils"
+   ]
+  ]
+ }
+]

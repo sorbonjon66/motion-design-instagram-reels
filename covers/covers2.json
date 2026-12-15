@@ -1,0 +1,90 @@
+[
+ {
+  "out": "cover_dacha1_MOOD_reel_A.jpg",
+  "img": "A/01900.jpg",
+  "kick": "ДАЧА №1",
+  "title": "<span>MOOD</span>",
+  "size": 190,
+  "sub": "Сауна прямо в доме",
+  "tags": [
+   [
+    "3 спальни",
+    "bed-double"
+   ],
+   [
+    "Банкетный зал",
+    "utensils"
+   ],
+   [
+    "Wi‑Fi",
+    "wifi"
+   ]
+  ]
+ },
+ {
+  "out": "cover_dacha1_MOOD_reel_B.jpg",
+  "img": "B/01450.jpg",
+  "kick": "ДАЧА №1",
+  "title": "<span>MOOD</span>",
+  "size": 190,
+  "sub": "Тур по дому",
+  "tags": [
+   [
+    "Бассейн",
+    "waves"
+   ],
+   [
+    "Мангал",
+    "flame"
+   ],
+   [
+    "3 спальни",
+    "bed-double"
+   ]
+  ]
+ },
+ {
+  "out": "cover_dacha2_sauna_pool.jpg",
+  "img": "C/0238/00250.jpg",
+  "kick": "ДАЧА №2",
+  "title": "Сауна<br><span>и бассейн</span>",
+  "size": 132,
+  "sub": "",
+  "tags": [
+   [
+    "Спальня",
+    "bed-double"
+   ],
+   [
+    "Кухня",
+    "cooking-pot"
+   ],
+   [
+    "Обеденная зона",
+    "utensils"
+   ]
+  ]
+ },
+ {
+  "out": "cover_dacha3_Norak.jpg",
+  "img": "E/0292/00800.jpg",
+  "kick": "ДАЧА №3",
+  "title": "<span>Нурек</span>",
+  "size": 190,
+  "sub": "Вид с балкона на воду",
+  "tags": [
+   [
+    "Бильярд",
+    "circle-dot"
+   ],
+   [
+    "Сауна",
+    "flame"
+   ],
+   [
+    "Банкетный зал",
+    "utensils"
+   ]
+  ]
+ }
+]

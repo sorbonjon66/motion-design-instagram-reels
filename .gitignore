@@ -1,0 +1,19 @@
+# installed packages
+node_modules/
+# raw source footage and audio (large, kept out of git)
+src/
+src2/
+src3/
+src4/
+src5/
+src6/
+# extracted frames (regenerated from sources)
+frames/
+# render output: videos, audio stems, stills, logs (subtitles are kept)
+out/*
+!out/*.srt
+*.zip
+# secrets, just in case
+.env
+.env.*
+*.pem

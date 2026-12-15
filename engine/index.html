@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/@fontsource/montserrat/800.css">
+<link rel="stylesheet" href="node_modules/@fontsource/montserrat/900.css">
+<link rel="stylesheet" href="node_modules/@fontsource/montserrat/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/unbounded/800.css">
+<link rel="stylesheet" href="node_modules/@fontsource/montserrat/200.css">
+<link rel="stylesheet" href="node_modules/@fontsource/montserrat/300.css">
+<link rel="stylesheet" href="node_modules/@fontsource/montserrat/400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/montserrat/500.css">
+<link rel="stylesheet" href="node_modules/@fontsource/cormorant-garamond/300.css">
+<link rel="stylesheet" href="node_modules/@fontsource/cormorant-garamond/400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/cormorant-garamond/500.css">
+<link rel="stylesheet" href="node_modules/@fontsource/cormorant-garamond/300-italic.css">
+<link rel="stylesheet" href="node_modules/@fontsource/cormorant-garamond/400-italic.css">
+<link rel="stylesheet" href="node_modules/@fontsource/unbounded/900.css">
+<style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block;width:1080px;height:1920px}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/","opentype":"./node_modules/opentype.js/dist/opentype.mjs"}}</script>
+</head><body><canvas id="c"></canvas>
+<script type="module">
+const reel = new URLSearchParams(location.search).get('reel') || 'A';
+const txt = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯҶҲҚҒӢӮабвҷҳқғӣӯ MOOD 0123 WI-FI';
+await Promise.all(['700','800','900'].flatMap(w => [document.fonts.load(`${w} 64px Montserrat`, txt), document.fonts.load(`${w} 64px Unbounded`, txt)]));
+await Promise.all(['200','300','400','500'].map(w => document.fonts.load(`${w} 64px Montserrat`, txt)).concat(['300','400','500'].flatMap(w => [document.fonts.load(`${w} 64px 'Cormorant Garamond'`, txt), document.fonts.load(`italic ${w} 64px 'Cormorant Garamond'`, txt)])));
+await document.fonts.ready;
+await import(`./reel${reel}.js`);
+</script></body></html>

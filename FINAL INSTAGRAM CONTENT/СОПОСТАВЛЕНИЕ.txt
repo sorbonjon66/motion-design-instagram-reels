@@ -1,0 +1,17 @@
+FINAL INSTAGRAM CONTENT — что к какому Reels
+
+Дача №1 — MOOD
+  Reels 1A: MOOD_reel_A_motion.mp4        → Дача_1_MOOD/Reels_1A_MOOD_reel_A_motion
+  Reels 1B: MOOD_reel_B_motion_CTA.mp4    → Дача_1_MOOD/Reels_1B_MOOD_reel_B_motion_CTA
+
+Дача №2 — сауна и бассейн
+  Reels 2:  DACHA_ad_9x16.mp4             → Дача_2_сауна_и_бассейн/Reels_2_DACHA_ad_9x16
+
+Дача №3 — Нурек (Норак)
+  Reels 3:  NORAK_dacha_9x16.mp4          → Дача_3_Нурек/Reels_3_NORAK_dacha_9x16
+
+В каждой папке:
+  обложка_….jpg     — обложка 1080×1920 (Instagram: «Изменить обложку» → «Добавить из галереи»)
+  описание_TJ.txt   — описание на таджикском (основное)
+  описание_RU.txt   — то же описание на русском (запасной вариант)
+  видео.txt         — имя видеофайла этого Reels
