@@ -97,9 +97,9 @@ add(emoji({ t0: S('view', 0.6), t1: T1('view') - 0.2, name: 'sun', x: 0.83, y: 0
 add(sparkles({ t0: S('view', 0.3), t1: T1('view'), trk: 'lake', tdy: 30, n: 8, spread: 300, seed: 9, size: 24 }));
 cue(S('view', 0.1), 'shimmer', -22); cue(S('view', 0.6), 'pop', -20);
 
-// ---- 6 GRILL: stacked outline echo МАНҚАЛ, fire sticker + heat lines tracked on the grill
-for (let k = 3; k >= 1; k--) add(word({ t0: S('grill', 0.12 * k), t1: T1('grill') - 0.2, text: 'МАНҚАЛ', y: 0.165 + k * 0.045, size: 210, fam: F.cond, wt: 700, fill: false, stroke: `rgba(255,226,163,${0.85 - k * 0.2})`, strokeW: 2.5, style: 'flip', stagger: 0.03, sh: 0 }));
-add(word({ t0: S('grill', 0.0), t1: T1('grill') - 0.2, text: 'МАНҚАЛ', y: 0.165, size: 210, fam: F.cond, wt: 700, grad: [P.gold2, P.gold], style: 'flip', stagger: 0.03, sh: 0.35 }));
+// ---- 6 GRILL: stacked outline echo МАНГАЛ, fire sticker + heat lines tracked on the grill
+for (let k = 3; k >= 1; k--) add(word({ t0: S('grill', 0.12 * k), t1: T1('grill') - 0.2, text: 'МАНГАЛ', y: 0.165 + k * 0.045, size: 210, fam: F.cond, wt: 700, fill: false, stroke: `rgba(255,226,163,${0.85 - k * 0.2})`, strokeW: 2.5, style: 'flip', stagger: 0.03, sh: 0 }));
+add(word({ t0: S('grill', 0.0), t1: T1('grill') - 0.2, text: 'МАНГАЛ', y: 0.165, size: 210, fam: F.cond, wt: 700, grad: [P.gold2, P.gold], style: 'flip', stagger: 0.03, sh: 0.35 }));
 add(heat({ t0: S('grill', 0.5), t1: T1('grill'), trk: 'grill', tdy: -40, n: 3, hgt: 200 }));
 add(emoji({ t0: S('grill', 0.7), t1: T1('grill') - 0.1, name: 'fire', trk: 'grill', tdx: 150, tdy: -170, size: 150, rot: 6 }));
 add(emoji({ t0: S('grill', 1.0), t1: T1('grill') - 0.1, name: 'meat_on_bone', x: 0.83, y: 0.58, size: 120, rot: -14 }));
@@ -149,7 +149,7 @@ add(subAt('host', [['Як', 1.8, 2.14], ['бор', 2.14, 2.3], ['тозагии'
 cue(S('host', 0.15), 'impact', -18); cue(S('host', 0.3), 'click', -22);
 
 // ---- 14 DINING: ЗАЛ wipes in from the left edge (oversized, bleeding off frame), glow on the chandelier, table pill
-add(word({ t0: S('dining', 0.0), t1: T1('dining') - 0.3, text: 'ЗАЛ', x: 0.42, y: 0.115, size: 400, grad: ['#FFFFFF', '#E9E1D6'], style: 'wipe', out: 'fade', sh: 0.3, drift: -18 }));
+add(word({ t0: S('dining', 0.0), t1: T1('dining') - 0.3, text: 'ЗАЛ', x: 0.5, y: 0.15, size: 250, grad: ['#FFFFFF', '#E9E1D6'], style: 'wipe', out: 'fade', sh: 0.3, track: 14 }));
 add(sparkles({ t0: S('dining', 0.5), t1: T1('dining'), trk: 'lamp', n: 8, spread: 200, seed: 31, size: 26 }));
 add(pill({ t0: S('dining', 1.0), t1: T1('dining') - 0.2, text: 'мизи хӯрокхӯрӣ', x: 0.5, y: 0.62, lead: [-120, 170], size: 40, emo: 'fork_and_knife_with_plate' }));
 cue(S('dining', 0.0), 'whoosh', -20); cue(S('dining', 0.5), 'shimmer', -24); cue(S('dining', 1.35), 'pop', -20);
@@ -166,7 +166,7 @@ add(pill({ t0: S('hall', 0.8), t1: T1('hall') - 0.2, text: 'телевизор',
 cue(S('hall', 0.1), 'whoosh', -22); cue(S('hall', 1.15), 'pop', -20);
 
 // ---- 17 SLIPPERS: slipper stickers drop in a cascade, bold + serif pair
-add(word({ t0: S('slip', 0.0), t1: T1('slip') - 0.3, text: 'ШИППАКҲО', y: 0.15, size: 130, fam: F.ui, wt: 900, col: '#fff', style: 'drop', stagger: 0.04, sh: 0.45 }));
+add(word({ t0: S('slip', 0.0), t1: T1('slip') - 0.3, text: 'ДОМАШНИКИ', y: 0.15, size: 118, fam: F.ui, wt: 900, col: '#fff', style: 'drop', stagger: 0.04, sh: 0.45 }));
 add(line({ t0: S('slip', 0.5), t1: T1('slip') - 0.3, text: 'барои роҳати шумо', y: 0.205, size: 76, fam: F.serif, wt: 600, it: true, col: P.gold2 }));
 [0, 1, 2].forEach((i) => add(emoji({ t0: S('slip', 0.7 + i * 0.15), t1: T1('slip') - 0.05, name: 'flat_shoe', x: 0.2 + i * 0.3, y: 0.8 - (i % 2) * 0.04, size: 120, from: 'drop', rot: (i - 1) * 16 })));
 cue(S('slip', 0.0), 'impact', -22); [0, 1, 2].forEach((i) => cue(S('slip', 0.75 + i * 0.15), 'pop_hi', -22));
@@ -178,7 +178,6 @@ add(emoji({ t0: S('bed1', 0.7), t1: T1('bed1') - 0.05, name: 'crescent_moon', x:
 add(emoji({ t0: S('bed1', 0.95), t1: T1('bed1') - 0.05, name: 'zzz', x: 0.68, y: 0.25, size: 90, rot: 10 }));
 add(sweep({ t0: S('bed2', 0.2), t1: S('bed2', 1.6), trk: 'head', w: 900, h: 600, strength: 0.4 }));
 add(pill({ t0: S('bed2', 0.5), t1: T1('bed2') - 0.2, text: 'кати дукаса', trk: 'head', tdx: -120, tdy: 330, lead: [-260, 260], size: 40, emo: 'bed' }));
-add(line({ t0: S('bed3', 0.05), t1: T1('bed3') - 0.25, text: 'хоби ширин', y: 0.2, size: 150, fam: F.serif, wt: 500, it: true }));
 add(sparkles({ t0: S('bed3', 0.2), t1: T1('bed3'), x: 0.5, y: 0.2, n: 6, spread: 300, seed: 17, size: 22 }));
 cue(S('bed1', 0.0), 'whoosh_l', -22); cue(S('bed1', 0.3), 'click', -22); cue(S('bed1', 0.7), 'pop', -20); cue(S('bed1', 0.95), 'pop_hi', -22);
 cue(S('bed2', 0.2), 'shimmer', -24); cue(S('bed2', 0.85), 'pop', -20); cue(S('bed3', 0.05), 'shimmer', -24);
@@ -195,7 +194,7 @@ cue(S('bath', 0.0), 'impact', -22); cue(S('bath', 0.3), 'click', -22); cue(S('ba
 cue(S('wc', 0.1), 'shimmer', -24); cue(S('wc', 0.45), 'pop', -22);
 
 // ---- 23 OUTRO: БРОН behind the host, ringing phone sticker, CTA subtitles
-add(word({ t0: S('outro', 0.05), t1: T1('outro') - 0.6, text: 'БРОН', y: 0.3, size: 380, grad: ['#FFFFFF', '#F3E2C2'], style: 'scale', stagger: 0.06, out: 'up', layer: 'behind', sh: 0.2, track: 8 }));
+add(word({ t0: S('outro', 0.05), t1: T1('outro') - 0.6, text: 'БРОН', y: 0.3, size: 250, grad: ['#FFFFFF', '#F3E2C2'], style: 'scale', stagger: 0.06, out: 'up', layer: 'behind', sh: 0.2, track: 8 }));
 add(subAt('outro', [['Барои', 0.3, 0.78], ['брон', 0.78, 1.05], ['кардан', 1.05, 1.42], ['ба', 1.42, 1.56], ['рақамҳои', 1.56, 2.12], ['зери', 2.12, 2.34], ['навор', 2.34, 2.72], ['занг', 2.72, 2.95], ['занед', 2.95, 3.22]], 0.74));
 add(ringPhone({ t0: S('outro', 0.9), t1: T1('outro') - 0.4, x: 0.8, y: 0.47 }));
 cue(S('outro', 0.05), 'impact', -18); cue(S('outro', 0.9), 'pop', -18); [0, 1, 2].forEach((k) => cue(S('outro', 1.2 + k * 0.7), 'ticks', -30));
@@ -205,7 +204,7 @@ const END0 = T0('end');
 const mDacha = await K.make3D({ text: 'ДАЧА', fontUrl: UNB, size: 230, depth: 76, face: 0xFFFFFF, side: 0xC98E2B, metal: 0.2, rough: 0.3 });
 K.title3D({ t0: END0 + 0.05, t1: DUR + 0.1, mesh: mDacha, anim: (lt) => { const a = spring(lt, SP.wobbly), z = lerp(-1800, 0, E.outExpo(clamp(lt / 1.0))); return { x: 0.5, y: 0.13, z, s: 0.78 * clamp(a * 1.15), rx: (1 - spring(lt, SP.bouncy)) * -1.3 - 0.1, ry: Math.sin(lt * 1.5) * 0.24, rz: 0 }; } });
 add(line({ t0: END0 + 0.4, t1: DUR + 0.1, text: 'саунадори оилавӣ', y: 0.205, size: 76, fam: F.serif, wt: 600, it: true, col: P.gold2 }));
-add(card({ t0: END0 + 0.6, t1: DUR + 0.1, x: 0.1, y: 0.245, w: 0.8, rowH: 92, step: 0.13, rows: [['water_wave', 'Бассейн'], ['hot_springs', 'Сауна'], ['snow-capped_mountain', 'Терраса бо манзара'], ['fire', 'Манқал'], ['couch_and_lamp', 'Зал ва меҳмонхона'], ['bed', 'Хобгоҳҳо'], ['shower', 'Ҳаммом ва душ']] }));
+add(card({ t0: END0 + 0.6, t1: DUR + 0.1, x: 0.1, y: 0.245, w: 0.8, rowH: 92, step: 0.13, rows: [['water_wave', 'Бассейн'], ['hot_springs', 'Сауна'], ['snow-capped_mountain', 'Терраса бо манзара'], ['fire', 'Мангал'], ['couch_and_lamp', 'Зал ва меҳмонхона'], ['bed', 'Хобгоҳҳо'], ['shower', 'Ҳаммом ва душ']] }));
 add(ctaBar({ t0: END0 + 1.9, t1: DUR + 0.1, y: 0.765 }));
 cue(END0, 'riser', -20); cue(END0 + 0.6, 'impact', -18); [0, 1, 2, 3, 4, 5, 6].forEach((i) => cue(END0 + 0.85 + i * 0.13, 'blip', -26)); cue(END0 + 1.9, 'pop', -18);
 
