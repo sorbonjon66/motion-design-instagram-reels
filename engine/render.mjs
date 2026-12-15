@@ -4,7 +4,7 @@ import http from 'node:http'; import fs from 'node:fs'; import path from 'node:p
 import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright');
 const ROOT = path.resolve('..'); const args = process.argv.slice(2); const REEL = args[0];
 const opt = (n, d) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : d; };
-const META = { A: { fps: 60, frames: 2402 }, B: { fps: 30, frames: 1798 }, C: { fps: 60, frames: 2340 }, D: { fps: 30, frames: 330 }, E: { fps: 60, frames: 2940 }, F: { fps: 60, frames: 5370 }, G: { fps: 60, frames: 5982 } }[REEL];
+const META = { A: { fps: 60, frames: 2402 }, B: { fps: 30, frames: 1798 }, C: { fps: 60, frames: 2340 }, D: { fps: 30, frames: 330 }, E: { fps: 60, frames: 2940 }, F: { fps: 60, frames: 5370 }, G: { fps: 60, frames: 5982 } }[REEL] || { fps: 60, frames: 0 };
 const WORKERS = Number(opt('workers', 4));
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.woff2': 'font/woff2', '.woff': 'font/woff', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.png': 'image/png' };
 const server = http.createServer((req, res) => { const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname)); if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'Content-Type': MIME[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(res); });
@@ -16,6 +16,7 @@ const pages = await Promise.all(Array.from({ length: WORKERS }, async () => {
   pg.on('pageerror', (e) => console.error('[page]', e.message)); pg.on('console', (m) => { if (m.type() === 'error') console.error('[console]', m.text()); });
   await pg.goto(url); await pg.waitForFunction(() => window.ready === true, null, { timeout: 60000 }); return pg;
 }));
+if (!META.frames) { const d = await pages[0].evaluate(() => window.DUR); META.frames = Math.floor(d * META.fps); console.log('DUR', d, 'frames', META.frames); }
 const shoot = async (pg, t, file) => { await pg.evaluate((t) => window.seek(t), t); return pg.screenshot({ type: 'png', omitBackground: args.includes('--novideo'), ...(file ? { path: file } : {}) }); };
 const outDir = path.join(ROOT, 'out'); fs.mkdirSync(outDir, { recursive: true });
 try {

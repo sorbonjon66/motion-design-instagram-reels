@@ -14,6 +14,11 @@
 <link rel="stylesheet" href="node_modules/@fontsource/cormorant-garamond/300-italic.css">
 <link rel="stylesheet" href="node_modules/@fontsource/cormorant-garamond/400-italic.css">
 <link rel="stylesheet" href="node_modules/@fontsource/unbounded/900.css">
+<link rel="stylesheet" href="node_modules/@fontsource/oswald/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/montserrat/600.css">
+<link rel="stylesheet" href="node_modules/@fontsource/cormorant-garamond/500-italic.css">
+<link rel="stylesheet" href="node_modules/@fontsource/cormorant-garamond/600-italic.css">
+<link rel="stylesheet" href="node_modules/@fontsource/cormorant-garamond/600.css">
 <style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block;width:1080px;height:1920px}</style>
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/","opentype":"./node_modules/opentype.js/dist/opentype.mjs"}}</script>
 </head><body><canvas id="c"></canvas>
@@ -22,6 +27,7 @@ const reel = new URLSearchParams(location.search).get('reel') || 'A';
 const txt = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯҶҲҚҒӢӮабвҷҳқғӣӯ MOOD 0123 WI-FI';
 await Promise.all(['700','800','900'].flatMap(w => [document.fonts.load(`${w} 64px Montserrat`, txt), document.fonts.load(`${w} 64px Unbounded`, txt)]));
 await Promise.all(['200','300','400','500'].map(w => document.fonts.load(`${w} 64px Montserrat`, txt)).concat(['300','400','500'].flatMap(w => [document.fonts.load(`${w} 64px 'Cormorant Garamond'`, txt), document.fonts.load(`italic ${w} 64px 'Cormorant Garamond'`, txt)])));
+await Promise.all(['700 64px Oswald','600 64px Montserrat',"italic 500 64px 'Cormorant Garamond'","italic 600 64px 'Cormorant Garamond'"].map(f => document.fonts.load(f, txt)));
 await document.fonts.ready;
 await import(`./reel${reel}.js`);
 </script></body></html>

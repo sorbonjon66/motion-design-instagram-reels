@@ -7,6 +7,7 @@ src3/
 src4/
 src5/
 src6/
+src7/
 # extracted frames (regenerated from sources)
 frames/
 # render output: videos, audio stems, stills, logs (subtitles are kept)
@@ -17,3 +18,4 @@ out/*
 .env
 .env.*
 *.pem
+OUTPUT/*.mp4
