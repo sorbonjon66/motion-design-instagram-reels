@@ -8,6 +8,7 @@ src4/
 src5/
 src6/
 src7/
+src8/
 # extracted frames (regenerated from sources)
 frames/
 # render output: videos, audio stems, stills, logs (subtitles are kept)
