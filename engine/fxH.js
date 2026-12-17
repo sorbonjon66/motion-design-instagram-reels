@@ -83,7 +83,7 @@ export function word(o) {
         }
         if (a <= 0.001) return;
         ctx.save();
-        if (clipY) { ctx.beginPath(); ctx.rect(cx - w, -size * 0.62, w * 2, size * 1.2); ctx.clip(); }
+        if (clipY) { ctx.beginPath(); ctx.rect(cx - w, -size * 0.9, w * 2, size * 1.48); ctx.clip(); }
         if (clipX !== null) { ctx.beginPath(); ctx.rect(-tot / 2 - 40, -size, (tot + 80) * clipX, size * 2); ctx.clip(); }
         ctx.translate(cx + dx, dy); ctx.rotate(r); ctx.scale(sc, sc * sy); ctx.globalAlpha *= a;
         const fillStyle = grad ? (() => { const g = ctx.createLinearGradient(0, -size * 0.38, 0, size * 0.38); grad.forEach((c, j) => g.addColorStop(j / (grad.length - 1), c)); return g; })() : col;
@@ -91,7 +91,7 @@ export function word(o) {
         if (glow > 0) { ctx.shadowColor = `rgba(255,214,140,${glow})`; ctx.shadowBlur = size * 0.25; ctx.shadowOffsetY = 0; }
         if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = strokeW; ctx.strokeText(ch, 0, by); noShadow(ctx); }
         if (fill) {
-          if (fillWipe) { const q = E.inOutCubic(clamp((t - fillWipe[0] - i * 0.03) / fillWipe[1])); ctx.beginPath(); ctx.rect(-w, by - size * 0.78 * q - 4, w * 2, size); ctx.clip(); }
+          if (fillWipe) { const q = E.inOutCubic(clamp((t - fillWipe[0] - i * 0.03) / fillWipe[1])); ctx.beginPath(); ctx.rect(-w, by - size * 1.05 * q - 4, w * 2, size * 1.1); ctx.clip(); }
           ctx.fillStyle = fillStyle; ctx.fillText(ch, 0, by);
         }
         ctx.restore();
