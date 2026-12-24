@@ -20,7 +20,7 @@ if (!META.frames) { const d = await pages[0].evaluate(() => window.DUR); META.fr
 const shoot = async (pg, t, file) => { await pg.evaluate((t) => window.seek(t), t); return pg.screenshot({ type: 'png', omitBackground: args.includes('--novideo'), ...(file ? { path: file } : {}) }); };
 const outDir = path.join(ROOT, 'out'); fs.mkdirSync(outDir, { recursive: true });
 try {
-  if (args.includes('--cues')) { const c = await pages[0].evaluate(() => window.CUES); fs.writeFileSync(path.join(outDir, `${REEL}_cues.json`), JSON.stringify(c)); fs.writeFileSync(path.join(outDir, `${REEL}_vo.json`), JSON.stringify(await pages[0].evaluate(() => window.VO || []))); console.log(c.length, 'cues'); }
+  if (args.includes('--cues')) { const c = await pages[0].evaluate(() => window.CUES); fs.writeFileSync(path.join(outDir, `${REEL}_cues.json`), JSON.stringify(c)); fs.writeFileSync(path.join(outDir, `${REEL}_subs.json`), JSON.stringify(await pages[0].evaluate(() => window.SUBS || []))); fs.writeFileSync(path.join(outDir, `${REEL}_vo.json`), JSON.stringify(await pages[0].evaluate(() => window.VO || []))); console.log(c.length, 'cues'); }
   else if (opt('at')) {
     const ts = opt('at').split(',').map(Number); const dir = path.join(outDir, `stills_${REEL}`); fs.mkdirSync(dir, { recursive: true });
     let k = 0; await Promise.all(pages.map(async (pg) => { while (k < ts.length) { const t = ts[k++]; await shoot(pg, t, path.join(dir, `t${t.toFixed(2).padStart(6, '0')}.png`)); } }));

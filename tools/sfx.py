@@ -83,10 +83,19 @@ def tick_roll(dur=0.5, k=7):
         o = int(i * dur / k * SR * 0.9); y[o:o + len(c)] += c[:n - o] * (0.6 + 0.4 * (i % 2))
     return y / np.abs(y).max()
 
+def rewind(dur=0.8):
+    # tape-rewind chirp: fast warbling squeal sliding up, over filtered hiss
+    n = int(dur * SR); t = np.arange(n) / SR
+    f = 400 + 2200 * (t / dur) ** 1.4 + 180 * np.sin(2 * np.pi * 23 * t)
+    y = 0.5 * np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.25 + 0.6 * np.sin(2 * np.pi * np.cumsum(f * 1.5) / SR)
+    y = bp(y, 300, 5000) + 0.5 * bp(rng.standard_normal(n), 1500, 7000)
+    y *= np.minimum(1, t / 0.05) * np.minimum(1, (dur - t) / 0.12)
+    return y / np.abs(y).max()
+
 PAL = {
     'whoosh': lambda: whoosh(0.55), 'whoosh_s': lambda: whoosh(0.32, 500, 6000, 0.4),
     'whoosh_l': lambda: whoosh(0.9, 200, 3000, 0.55), 'pop': pop, 'pop_hi': lambda: pop(1400, 500, 0.12),
-    'click': click, 'impact': impact, 'shimmer': shimmer, 'riser': riser, 'blip': blip, 'water': water, 'ticks': tick_roll,
+    'click': click, 'impact': impact, 'shimmer': shimmer, 'riser': riser, 'blip': blip, 'water': water, 'ticks': tick_roll, 'rewind': rewind,
 }
 
 def stereo(x, pan=0.0):
