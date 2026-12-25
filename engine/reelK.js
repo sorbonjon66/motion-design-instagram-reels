@@ -58,68 +58,46 @@ add(storyBar({ t0: 0.25, t1: T0('end') + 0.2, cuts: [0, T0('hall'), T0('stairs')
 // ---- HOOK: host on the balcony → wide: ДАЧА behind the roof (sky key), rays behind the house, flying caption
 add(rays({ t0: S('hook', 1.9), t1: T1('hook') + 0.3, x: 0.5, y: 0.2, layer: 'behind' }));
 add(word({ t0: S('hook', 2.05), t1: T1('hook') + 0.2, text: 'ДАЧА', y: 0.19, size: 250, grad: ['#FFFFFF', '#FFE9C2'], style: 'rise', stagger: 0.07, out: 'none', layer: 'behind', sh: 0.2, track: 8 }));
-add(flyCap({ words: [['Боз', 1.06], ['як', 1.45], ['дачаи', 1.82], ['*саунадори*', 2.12], ['дигар', 2.68]].map(([w, s]) => [w, at('hook', s)]), out: T1('hook') - 0.25, y: 0.75, width: 0.72, seed: 1 }));
-add(sparkles({ t0: S('hook', 2.3), t1: T1('hook'), x: 0.5, y: 0.2, n: 8, spread: 460, seed: 2, size: 26 }));
+add(flyCap({ words: [['Боз', 1.06], ['як', 1.45], ['дачаи', 1.82], ['*саунадори*', 2.12], ['дигар', 2.68]].map(([w, s]) => [w, at('hook', s)]), out: T1('hook') - 0.45, seed: 1 }));
 cue(S('hook', 0.05), 'whoosh_s', -26); cue(S('hook', 2.05), 'impact', -16); cue(S('hook', 2.1), 'shimmer', -24);
 
 // ---- VIEW from the balcony: lens flare on the sun over the mountains, mountain chip
 add(flare({ t0: S('view', 1.6), t1: T1('view') + 0.2, x: 0.53, y: 0.05 }));
 chip('view', 1.0, 'snow-capped_mountain', 0.8, 0.3);
-add(sparkles({ t0: S('view', 2.0), t1: T1('view'), x: 0.5, y: 0.62, n: 8, spread: 300, seed: 4, size: 22 }));
 cue(S('view', 1.6), 'shimmer', -22);
 
 // ---- POOL: caustic light dancing on the water, ripple rings, water chip
 add(caustics({ t0: S('pool', 0.0), t1: T1('pool') + 0.35, y0: 0.42, y1: 0.8 }));
-add(ripples({ t0: S('pool', 0.5), t1: T1('pool'), x: 0.55, y: 0.6 }));
 chip('pool', 0.6, 'water_wave', 0.2, 0.3, { snd: 'water' });
-add(glint({ t0: S('pool', 1.4), t1: S('pool', 2.6), y: 0.55, h: 0.2 }));
 
 // ---- FACADE: god rays behind the roof, a 3-D sun rising from behind the house (both behind the sky matte)
 add(rays({ t0: S('facade', 0.0), t1: T1('facade') + 0.35, x: 0.32, y: 0.18, layer: 'behind' }));
 add(emoji({ t0: S('facade', 0.4), t1: T1('facade') + 0.3, name: 'sun', x: 0.72, y: 0.15, size: 200, rot: 0, layer: 'behind', bob: 6, spin: 2 }));
-add(vf({ t0: S('facade', 1.2), t1: T1('facade') - 0.1, x: 0.45, y: 0.45, w: 0.62, h: 0.3 }));
-cue(S('facade', 0.4), 'riser', -24); cue(S('facade', 1.2), 'click', -20);
+cue(S('facade', 0.4), 'riser', -24); 
 
 // ---- BANQUET HALL: host's line flies in, warm halo behind him, chandelier sparkle, bokeh drifting
 add(halo({ t0: S('hall', 0.0), t1: T1('hall') + 0.3, x: 0.5, y: 0.45, layer: 'behind' }));
-add(flyCap({ words: [['Ин', 0.0], ['ҷо', 0.28], ['бошад,', 0.64], ['*банкет-зал*', 0.9]].map(([w, s]) => [w, at('hall', s)]), out: T1('hall') - 0.2, y: 0.72, seed: 5 }));
-add(sparkles({ t0: S('hall', 0.4), t1: T1('hall'), x: 0.5, y: 0.13, n: 9, spread: 260, seed: 6, size: 26 }));
-add(bokeh({ t0: S('hall', 0.2), t1: T1('hall4') + 0.3, n: 16, seed: 3 }));
-add(glint({ t0: S('hall2', 0.2), t1: S('hall2', 1.6), y: 0.1, h: 0.16 }));
-chip('hall2', 0.9, 'sparkles', 0.18, 0.3, { size: 130 });
-add(vf({ t0: S('hall3', 0.4), t1: T1('hall3') - 0.1, x: 0.45, y: 0.46, w: 0.78, h: 0.22 }));
-cue(S('hall3', 0.4), 'click', -20);
-chip('hall4', 0.7, 'couch_and_lamp', 0.8, 0.3);
-add(sparkles({ t0: S('hall4', 0.3), t1: T1('hall4'), x: 0.7, y: 0.12, n: 7, spread: 240, seed: 8, size: 24 }));
-cue(S('hall', 0.2), 'shimmer', -26); cue(S('hall2', 0.2), 'shimmer', -24); cue(S('hall4', 0.3), 'shimmer', -26);
+add(flyCap({ words: [['Ин', 0.0], ['ҷо', 0.28], ['бошад,', 0.64], ['*банкет-зал*', 0.9]].map(([w, s]) => [w, at('hall', s)]), out: T1('hall') - 0.35, seed: 5 }));
+
+cue(S('hall', 0.2), 'shimmer', -26); 
 
 // ---- STAIRS (2.2x): speed lines + climbing chevrons
-add(speedLines({ t0: S('stairs', 0.0), t1: T1('stairs') + 0.2 }));
 add(upArrow({ t0: S('stairs', 0.5), t1: S('stairs', 3.6), x: 0.8, y: 0.5 }));
-add(ffBadge({ t0: S('stairs', 0.1), t1: T1('stairs') - 0.1, k: 'x2' }));
-cue(S('stairs', 0.1), 'ticks', -24); cue(S('stairs', 0.5), 'riser', -26);
+cue(S('stairs', 0.5), 'riser', -26);
 
 // ---- BEDROOMS: chips (no words), brackets on the beds, soft moonlight
-chip('bed1', 0.3, 'bed', 0.8, 0.27); chip('bed1', 0.75, 'zzz', 0.62, 0.21, { size: 100, snd: 'pop_hi' });
-add(glint({ t0: S('bed2', 0.1), t1: S('bed2', 1.4), y: 0.35, h: 0.3 }));
-add(vf({ t0: S('bed3', 0.3), t1: T1('bed3') - 0.1, x: 0.62, y: 0.6, w: 0.56, h: 0.2 }));
+chip('bed1', 0.3, 'bed', 0.8, 0.27);
 chip('bed3', 0.6, 'crescent_moon', 0.2, 0.27);
-chip('bed4', 1.3, 'television', 0.8, 0.33);
-add(sparkles({ t0: S('bed4', 0.2), t1: T1('bed4'), x: 0.5, y: 0.12, n: 6, spread: 240, seed: 12, size: 22 }));
-cue(S('bed3', 0.3), 'click', -20); cue(S('bed2', 0.1), 'shimmer', -26);
+
 
 // ---- BATHROOM + WC: bubbles, droplets, glow around the lit mirror
 add(bubbles({ t0: S('bath', 0.6), t1: T1('bath'), x: 0.5, y: 0.75, spread: 0.6, n: 14, seed: 9 }));
-chip('bath', 1.6, 'shower', 0.8, 0.28, { snd: 'water' }); chip('bath', 2.1, 'droplet', 0.2, 0.35, { size: 110, snd: 'pop_hi' });
-add(halo({ t0: S('wc', 0.0), t1: T1('wc') + 0.3, x: 0.42, y: 0.42, col: '255,190,110' }));
-chip('wc', 0.7, 'soap', 0.8, 0.62);
+chip('bath', 1.6, 'shower', 0.8, 0.28, { snd: 'water' });
 
 // ---- SAUNA rest room + sauna: chips, steam, heat shimmer
 chip('rest', 0.4, 'fork_and_knife_with_plate', 0.8, 0.27);
-chip('rest2', 0.4, 'teapot', 0.2, 0.3);
 add(steam({ t0: S('sauna', 0.0), t1: T1('sauna') + 0.3, x: 0.5, y: 0.85, w: 0.8 }));
-chip('sauna', 0.8, 'person_in_steamy_room', 0.78, 0.27, { size: 170 }); chip('sauna', 1.4, 'fire', 0.22, 0.34, { size: 130 });
-add(sparkles({ t0: S('sauna', 0.5), t1: T1('sauna'), x: 0.5, y: 0.3, n: 7, spread: 300, seed: 14, size: 22, col: '#FFE2A3' }));
+chip('sauna', 0.8, 'person_in_steamy_room', 0.78, 0.27, { size: 170 });
 cue(S('sauna', 0.0), 'riser', -24);
 
 // ---- END CARD
@@ -139,52 +117,43 @@ for (const tr of TRX) {
 window.VO = [['9609', 0.9, 3.35, at('hook', 0.9)], ['9614', 0.0, 2.05, at('hall', 0.0)]];
 
 // ================================================================ ELEMENTS (new for this reel)
-// Caption that builds itself: words fly in from every side (and from the camera), each with a motion trail,
-// and land into a justified stack — every line scaled to the same width. *word* = gold accent line.
-function flyCap({ words, out, y = 0.7, width = 0.84, maxC = 10, seed = 0, layer = 'front' }) {
-  const toks = words.map(([w, t]) => ({ acc: w.startsWith('*'), txt: w.replace(/\*/g, '').toUpperCase(), t }));
-  const lines = []; let cur = null;
-  for (const k of toks) { const len = cur ? cur.w.reduce((n, x) => n + x.txt.length + 1, 0) : 0; if (!cur || k.acc || cur.acc || len + k.txt.length > maxC) { cur = { w: [], acc: k.acc }; lines.push(cur); } cur.w.push(k); }
-  const TW = width * W; let yy = 0;
-  lines.forEach((ln, li) => {
-    const f0 = font(100, 900), sp = 30; let x = 0;
-    for (const w of ln.w) { w.w0 = K.measure(w.txt, f0, 2); w.x0 = x; x += w.w0 + sp; }
-    const lw = x - sp; ln.size = clamp(100 * TW / lw, 70, 230); const k = ln.size / 100;
-    ln.w.forEach((w) => { w.x = -TW / 2 + (TW - lw * k) / 2 + w.x0 * k; w.wd = w.w0 * k; });
-    ln.outline = !ln.acc && li % 2 === 1; ln.y = yy + ln.size * 0.74; yy += ln.size * 0.9;
-  });
-  const y0 = y * H - yy / 2;
-  let n = 0; for (const ln of lines) for (const w of ln.w) {
-    const r = hash(n + 1, seed + 11), a = r * TAU; w.k = n++;
-    w.mode = Math.floor(hash(n, seed + 5) * 4); // 0 side, 1 from camera, 2 drop, 3 spin
-    w.dx = Math.cos(a) * 1100; w.dy = Math.sin(a) * 900; w.rot = (hash(n, seed + 3) - 0.5) * 1.6;
-    w.ox = Math.cos(a + 2) * 1200; w.oy = Math.sin(a + 2) * 1000;
-  }
-  const t0 = Math.min(...toks.map((w) => w.t)) - 0.4;
-  return { t0, t1: out + 0.6, layer, draw(ctx, t) {
-    const fl = Math.sin(t * 1.6) * 6;
-    for (const ln of lines) for (const w of ln.w) {
-      const ta = w.t - 0.12, to = out + w.k * 0.035;
-      const ghosts = [0, 1, 2, 3];
-      for (const gk of ghosts) {
-        const tt = t - gk * 0.022; const lt = tt - ta; if (lt < 0) continue;
-        const q = spring(lt, SP.snappy), e = 1 - clamp(q, 0, 1.2), xo = E.inCubic(clamp((tt - to) / 0.32));
-        if (gk > 0 && e < 0.02 && xo < 0.02) continue;
-        let px = W / 2 + w.x + w.wd / 2, py = y0 + ln.y + fl, sc = 1, rot = 0;
-        if (w.mode === 0) { px += w.dx * e; py += w.dy * e * 0.4; rot = w.rot * e * 0.5; }
-        else if (w.mode === 1) { sc = 1 + 3.2 * Math.max(0, e); }
-        else if (w.mode === 2) { py -= 700 * e; rot = w.rot * e * 0.3; }
-        else { rot = w.rot * e * 2.2; sc = 1 + 1.2 * Math.max(0, e); px += w.dx * e * 0.3; }
-        px += w.ox * xo; py += w.oy * xo; rot += w.rot * xo;
-        ctx.save(); ctx.globalAlpha *= clamp(lt / 0.06) * (1 - xo) * (gk ? 0.28 / gk : 1) * (w.mode === 1 ? clamp(1.4 - Math.max(0, e) * 0.5) : 1);
-        ctx.translate(px, py - ln.size * 0.35); ctx.rotate(rot); ctx.scale(sc, sc); ctx.translate(-w.wd / 2, ln.size * 0.35);
-        ctx.font = font(ln.size, 900); ctx.letterSpacing = `${2 * ln.size / 100}px`; ctx.textAlign = 'left';
-        if (!gk) { ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 6; }
-        if (ln.acc) { const gr = ctx.createLinearGradient(0, -ln.size * 0.75, 0, 0); gr.addColorStop(0, P.gold2); gr.addColorStop(1, P.gold); ctx.fillStyle = gr; ctx.fillText(w.txt, 0, 0); }
-        else if (ln.outline) { const fillIn = clamp((lt - 0.35) / 0.4); ctx.lineWidth = 3.5; ctx.strokeStyle = '#fff'; ctx.strokeText(w.txt, 0, 0); if (fillIn > 0) { ctx.globalAlpha *= fillIn; ctx.fillStyle = '#fff'; ctx.fillText(w.txt, 0, 0); } }
-        else { ctx.fillStyle = '#fff'; ctx.fillText(w.txt, 0, 0); }
-        ctx.restore();
+// Word-by-word captions at normal subtitle size. Every word enters from a different EDGE of the frame
+// (left, right, top, bottom — in turn, shuffled) with a short motion trail, and every word leaves its own way:
+// flies off to an edge, shrinks away, drops with a spin, floats up and fades, or swells and dissolves.
+// *word* = gold accent (slightly larger).
+function flyCap({ words, out, y = 0.73, size = 96, maxW = 940, seed = 0, layer = 'front' }) {
+  const toks = words.map(([w, t]) => { const acc = w.startsWith('*'), txt = w.replace(/\*/g, '').toUpperCase(), sz = acc ? size * 1.18 : size; return { acc, txt, t, sz, wd: K.measure(txt, font(sz, 900), 1.5) }; });
+  const sp = size * 0.32, lines = [[]]; let lw = 0;
+  for (const k of toks) { const add = (lines.at(-1).length ? sp : 0) + k.wd; if (lw + add > maxW && lines.at(-1).length) { lines.push([]); lw = 0; } lines.at(-1).push(k); lw += (lines.at(-1).length > 1 ? sp : 0) + k.wd; }
+  const LH = size * 1.22, y0 = y * H - ((lines.length - 1) * LH) / 2;
+  const edges = [0, 1, 2, 3].sort((a, b) => hash(a + 1, seed + 2) - hash(b + 1, seed + 2));
+  let n = 0;
+  lines.forEach((ln, li) => { const tot = ln.reduce((a, x, k) => a + x.wd + (k ? sp : 0), 0); let xx = W / 2 - tot / 2; ln.forEach((w) => {
+    w.cx = xx + w.wd / 2; w.cy = y0 + li * LH; xx += w.wd + sp; w.k = n;
+    const e = edges[n % 4]; // start just outside one edge of the video
+    [w.sx, w.sy] = e === 0 ? [-w.wd, w.cy + (hash(n, seed) - 0.5) * 300] : e === 1 ? [W + w.wd, w.cy + (hash(n, seed) - 0.5) * 300] : e === 2 ? [w.cx + (hash(n, seed) - 0.5) * 400, -150] : [w.cx + (hash(n, seed) - 0.5) * 400, H + 150];
+    w.rot0 = (hash(n, seed + 4) - 0.5) * 0.9; w.exit = (n + Math.floor(hash(seed, 9) * 5)) % 5; n++;
+  }); });
+  const all = lines.flat(), t0 = Math.min(...all.map((w) => w.t)) - 0.5;
+  return { t0, t1: out + 0.7, layer, draw(ctx, t) {
+    for (const w of all) for (const gk of [3, 2, 1, 0]) {
+      const tt = t - gk * 0.025, lt = tt - (w.t - 0.32); if (lt < 0) continue;
+      const q = E.outExpo(clamp(lt / 0.42)), land = spring(lt - 0.25, SP.snappy), to = out + w.k * 0.06, xo = clamp((tt - to) / 0.4), xe = E.inCubic(xo);
+      if (gk && q > 0.985 && xo <= 0) continue;
+      let px = lerp(w.sx, w.cx, q), py = lerp(w.sy, w.cy, q), rot = w.rot0 * (1 - q), sc = lt > 0.25 ? 0.92 + 0.08 * land : 0.92, al = clamp(lt / 0.05);
+      if (xo > 0) {
+        if (w.exit === 0) { const d = w.k % 2 ? 1 : -1; px += d * (W * 0.7) * xe; rot += d * 0.5 * xe; }
+        else if (w.exit === 1) { sc *= 1 - xe; }
+        else if (w.exit === 2) { py += 700 * xe * xe; rot += 1.4 * xe; }
+        else if (w.exit === 3) { py -= 160 * xe; al *= 1 - xe; }
+        else { sc *= 1 + 1.4 * xe; al *= 1 - xe; }
+        if (w.exit !== 3 && w.exit !== 4) al *= 1 - clamp((xo - 0.6) / 0.4);
       }
+      ctx.save(); ctx.globalAlpha *= al * (gk ? 0.22 / gk : 1); ctx.translate(px, py - w.sz * 0.35); ctx.rotate(rot); ctx.scale(sc, sc);
+      ctx.font = font(w.sz, 900); ctx.letterSpacing = '1.5px'; ctx.textAlign = 'center';
+      if (!gk) { ctx.lineWidth = 10; ctx.strokeStyle = 'rgba(0,0,0,0.28)'; ctx.lineJoin = 'round'; ctx.strokeText(w.txt, 0, w.sz * 0.35 + 2); ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 20; ctx.shadowOffsetY = 4; }
+      if (w.acc) { const gr = ctx.createLinearGradient(0, -w.sz * 0.4, 0, w.sz * 0.4); gr.addColorStop(0, P.gold2); gr.addColorStop(1, P.gold); ctx.fillStyle = gr; } else ctx.fillStyle = '#fff';
+      ctx.fillText(w.txt, 0, w.sz * 0.35); ctx.restore();
     }
     ctx.letterSpacing = '0px';
   } };
