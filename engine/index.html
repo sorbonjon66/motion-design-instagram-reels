@@ -19,6 +19,12 @@
 <link rel="stylesheet" href="node_modules/@fontsource/cormorant-garamond/500-italic.css">
 <link rel="stylesheet" href="node_modules/@fontsource/cormorant-garamond/600-italic.css">
 <link rel="stylesheet" href="node_modules/@fontsource/cormorant-garamond/600.css">
+<link rel="stylesheet" href="node_modules/@fontsource/exo-2/900-italic.css">
+<link rel="stylesheet" href="node_modules/@fontsource/exo-2/900.css">
+<link rel="stylesheet" href="node_modules/@fontsource/fira-sans-extra-condensed/900.css">
+<link rel="stylesheet" href="node_modules/@fontsource/fira-sans-extra-condensed/800-italic.css">
+<link rel="stylesheet" href="node_modules/@fontsource/montserrat-alternates/900.css">
+<link rel="stylesheet" href="node_modules/@fontsource/caveat/700.css">
 <style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block;width:1080px;height:1920px}</style>
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/","opentype":"./node_modules/opentype.js/dist/opentype.mjs"}}</script>
 </head><body><canvas id="c"></canvas>
@@ -28,6 +34,7 @@ const txt = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ�
 await Promise.all(['700','800','900'].flatMap(w => [document.fonts.load(`${w} 64px Montserrat`, txt), document.fonts.load(`${w} 64px Unbounded`, txt)]));
 await Promise.all(['200','300','400','500'].map(w => document.fonts.load(`${w} 64px Montserrat`, txt)).concat(['300','400','500'].flatMap(w => [document.fonts.load(`${w} 64px 'Cormorant Garamond'`, txt), document.fonts.load(`italic ${w} 64px 'Cormorant Garamond'`, txt)])));
 await Promise.all(['700 64px Oswald','600 64px Montserrat',"italic 500 64px 'Cormorant Garamond'","italic 600 64px 'Cormorant Garamond'"].map(f => document.fonts.load(f, txt)));
+await Promise.all(["italic 900 64px 'Exo 2'", "900 64px 'Exo 2'", "900 64px 'Fira Sans Extra Condensed'", "italic 800 64px 'Fira Sans Extra Condensed'", "900 64px 'Montserrat Alternates'", "700 64px Caveat"].map(f => document.fonts.load(f, txt)));
 await document.fonts.ready;
 await import(`./reel${reel}.js`);
 </script></body></html>
