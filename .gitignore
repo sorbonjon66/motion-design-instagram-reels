@@ -21,3 +21,4 @@ out/*
 .env.*
 *.pem
 OUTPUT/*.mp4
+src10/
