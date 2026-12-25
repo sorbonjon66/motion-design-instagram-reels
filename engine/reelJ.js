@@ -2,7 +2,7 @@
 // One continuous phone take, re-cut blogger-style: payoff hook first (94° in the sauna) → tape-rewind → the story.
 // Talk sections use jump cuts with punch-in zooms; chapter changes use designed transitions. Same layer stack as reels H/I.
 import * as K from './core.js';
-import { F, P, font, loadEmoji, word, line, sub, words, emoji, pill, index, wave, card, glint, bubbles, glass } from './fxH.js';
+import { F, P, font, loadEmoji, word, line, sub, cap, words, emoji, pill, index, wave, card, glint, bubbles, glass } from './fxH.js';
 const { spring, SP, E, clamp, prog, lerp, cue, W, H, TAU, hash, sparkles, sweep, brackets, heat } = K;
 
 const FPS = 60;
@@ -76,7 +76,7 @@ add(word({ t0: S('hook', 0.05), t1: T1('hook') + 0.3, text: NAME, y: 0.135, size
 add(line({ t0: S('hook', 0.35), t1: T1('hook') + 0.3, text: 'чӣ хел истироҳат мекунад?', y: 0.19, size: 78, fam: F.serif, wt: 600, it: true, col: P.gold2 }));
 add(degCounter({ t0: S('hook', 0.15), t1: T1('hook') + 0.2, hit: at('hook', 85.95), x: 0.62, y: 0.47, size: 330, layer: 'behind' }));
 add(emoji({ t0: at('hook', 86.0), t1: T1('hook') + 0.2, name: 'hot_face', x: 0.82, y: 0.62, size: 150, rot: 10 }));
-say('hook', 'Ҷонон аст, ҷонон аст!', 84.1, 85.1); say('hook', 'Наваду чор градус будааст!', 85.3, 86.6);
+say('hook', '*Ҷонон* аст, *ҷонон* аст!', 84.1, 85.1); say('hook', '*Наваду* *чор* градус будааст!', 85.3, 86.6);
 cue(S('hook', 0.05), 'impact', -16); cue(S('hook', 0.35), 'whoosh_s', -24); cue(S('hook', 0.15), 'ticks', -26); cue(at('hook', 85.95), 'impact', -18); cue(at('hook', 86.0), 'pop', -18);
 
 // ---- 1 INTRO: host in front of the dacha; МЕҲМОН behind him, the star's name plate when he says it
@@ -87,7 +87,7 @@ add(word({ t0: at('intro', 5.2), t1: at('intro', 7.35), text: 'ЭҲСОНИ', y:
 add(word({ t0: at('intro', 5.35), t1: at('intro', 7.35), text: 'БАҲРОМ', y: 0.34, size: 150, fam: F.ui, wt: 900, grad: [P.gold2, P.gold], style: 'rise', stagger: 0.04, out: 'up', layer: 'behind', sh: 0.3 }));
 add(emoji({ t0: at('intro', 5.5), t1: T1('intro') - 0.1, name: 'microphone', x: 0.84, y: 0.2, size: 130, rot: 14 }));
 add(sparkles({ t0: at('intro', 5.3), t1: T1('intro'), x: 0.5, y: 0.3, n: 8, spread: 420, seed: 9, size: 24 }));
-say('intro', 'Як рӯзи мо бо меҳмонон', 2.0, 3.85); say('intro', 'Меҳмони мо имрӯз — акаи Эҳсони Баҳром', 4.0, 7.35); say('intro', 'Биёед, пешашон равем!', 7.5, 8.7);
+say('intro', 'Як рӯзи мо бо *меҳмонон*', 2.0, 3.85); say('intro', 'Меҳмони мо имрӯз — акаи *Эҳсони* *Баҳром*', 4.0, 7.35); say('intro', '*Биёед,* пешашон равем!', 7.5, 8.7);
 cue(at('intro', 2.05), 'impact', -18); cue(at('intro', 2.0), 'whoosh_s', -24); cue(at('intro', 5.2), 'impact', -20); cue(at('intro', 5.5), 'pop', -18); cue(at('intro', 5.3), 'shimmer', -24);
 
 // ---- 2 WALK (2.2x): fast-forward badge
@@ -99,32 +99,32 @@ add(word({ t0: S('greet', 0.1), t1: S('greet', 2.0), text: 'САЛОМ!', y: 0.1
 add(emoji({ t0: S('greet', 0.4), t1: S('greet', 2.1), name: 'waving_hand', x: 0.8, y: 0.28, size: 150, rot: 12 }));
 add(emoji({ t0: S('greet', 0.6), t1: S('greet', 2.1), name: 'handshake', x: 0.2, y: 0.28, size: 140, rot: -10 }));
 add(namePlate({ t0: at('greet', 15.2), t1: T1('greet') + 0.3, y: 0.565, name: NAME, role: 'овозхон', star: true }));
-say('greet', 'Ассалому алайкум!', 13.7, 14.7);
+say('greet', '*Ассалому* алайкум!', 13.7, 14.7);
 cue(S('greet', 0.1), 'impact', -20); cue(S('greet', 0.4), 'pop', -18); cue(S('greet', 0.6), 'pop_hi', -20); cue(at('greet', 15.2), 'whoosh', -22);
 
 // ---- 4 TALK: jump cuts, punch-ins, words he says become graphics
-say('t1', '— Чӣ хел, ака? — Беҳтарин!', 18.75, 20.6); say('t1', 'Барои меҳмондорӣ, барои ҳамааш!', 22.27, 23.25);
+say('t1', '— Чӣ хел, ака? — *Беҳтарин!*', 18.75, 20.6); say('t1', 'Барои *меҳмондорӣ,* барои ҳамааш!', 22.27, 23.25);
 add(emoji({ t0: at('t1', 20.15), t1: at('t1', 21.6), name: 'hundred_points', x: 0.8, y: 0.27, size: 140, rot: 10 }));
 add(emoji({ t0: at('t1', 22.3), t1: T1('t1'), name: 'handshake', x: 0.2, y: 0.3, size: 140, rot: -8 }));
 cue(at('t1', 20.15), 'pop', -18); cue(at('t1', 22.3), 'pop', -20);
-say('t2', 'Ҳама чизе ки дар сауна даркор аст —', 23.8, 26.2); say('t2', 'чизҳои стандартӣ,', 26.8, 27.5); say('t2', 'ҳама дар сатҳи олӣ!', 28.17, 29.1);
+say('t2', 'Ҳама чизе ки дар *сауна* даркор аст —', 23.8, 26.2); say('t2', 'чизҳои стандартӣ,', 26.8, 27.5); say('t2', 'ҳама дар сатҳи *олӣ!*', 28.17, 29.1);
 add(word({ t0: at('t2', 25.3), t1: at('t2', 28.0), text: 'САУНА', y: 0.29, size: 200, grad: ['#FFFFFF', '#F6E3BF'], style: 'track', track: 6, out: 'scatter', layer: 'behind', sh: 0.25, seed: 3 }));
 add(word({ t0: at('t2', 28.1), t1: T1('t2') - 0.02, text: 'САТҲИ', y: 0.24, size: 170, fam: F.ui, wt: 900, col: '#fff', style: 'rise', stagger: 0.03, out: 'none', layer: 'behind', sh: 0.3 }));
 add(word({ t0: at('t2', 28.25), t1: T1('t2') - 0.02, text: 'ОЛӢ', y: 0.33, size: 210, fam: F.ui, wt: 900, grad: [P.gold2, P.gold], style: 'rise', stagger: 0.05, out: 'none', layer: 'behind', sh: 0.3 }));
 add(starRow({ t0: at('t2', 28.2), t1: T1('t2'), y: 0.415 }));
 cue(at('t2', 25.3), 'whoosh_s', -22); cue(at('t2', 28.1), 'impact', -18); [0, 1, 2, 3, 4].forEach((i) => cue(at('t2', 28.3) + i * 0.08, 'blip', -24));
-say('t3', 'Барои ҳама, барои мардум —', 30.85, 31.95); say('t3b', 'ин тавсия аст, биёед!', 32.73, 33.5);
+say('t3', 'Барои ҳама, барои мардум —', 30.85, 31.95); say('t3b', 'ин тавсия аст, *биёед!*', 32.73, 33.5);
 add(pill({ t0: S('t3', 0.15), t1: T1('t3b') - 0.1, text: 'Сауна чанд градус? То охир бинед', x: 0.5, y: 0.2, size: 38, anchor: 'center', emo: 'eyes' }));
 add(emoji({ t0: S('t3b', 0.1), t1: T1('t3b'), name: 'speech_balloon', x: 0.8, y: 0.34, size: 120, rot: 8 }));
 cue(S('t3', 0.15), 'pop', -20); cue(S('t3b', 0.1), 'pop_hi', -22);
-say('t4', 'Сауна, билярд — ҳар чӣ ки ҳаст, биёед!', 34.25, 37.3);
+say('t4', '*Сауна,* *билярд* — ҳар чӣ ки ҳаст, биёед!', 34.25, 37.3);
 add(pill({ t0: at('t4', 34.3), t1: T1('t4') - 0.05, text: 'САУНА', x: 0.08, y: 0.24, size: 52, emo: 'hot_springs' }));
 add(pill({ t0: at('t4', 35.8), t1: T1('t4') - 0.05, text: 'БИЛЯРД', x: 0.42, y: 0.33, size: 52, emo: 'pool_8_ball' }));
 cue(at('t4', 34.3), 'pop', -18); cue(at('t4', 35.8), 'pop', -18);
 add(word({ t0: S('t5', 0.0), t1: T1('t5') - 0.15, text: 'БЕҲТАРИН', y: 0.245, size: 140, fam: F.ui, wt: 900, col: '#fff', style: 'rise', stagger: 0.035, out: 'up', layer: 'behind', sh: 0.3 }));
 add(word({ t0: S('t5', 0.2), t1: T1('t5') - 0.15, text: 'ҶОЙ', y: 0.34, size: 240, fam: F.ui, wt: 900, grad: [P.gold2, P.gold], style: 'rise', stagger: 0.06, out: 'up', layer: 'behind', sh: 0.3 }));
 add(emoji({ t0: at('t5', 40.8), t1: T1('t5'), name: 'crown', x: 0.8, y: 0.17, size: 140, rot: 12 }));
-say('t5', 'Барои коллективҳо — беҳтарин ҷой аст!', 38.2, 41.5);
+say('t5', 'Барои *коллективҳо* — *беҳтарин* ҷой аст!', 38.2, 41.5);
 cue(S('t5', 0.0), 'impact', -18); cue(at('t5', 40.8), 'pop', -18);
 
 // ---- 5 COOKING: chapter 02, the star at the pot
@@ -145,7 +145,7 @@ add(word({ t0: S('c3', 0.25), t1: S('c3', 3.4), text: 'САУНА', y: 0.245, si
 add(emoji({ t0: S('c3', 0.7), t1: S('c3', 3.5), name: 'fork_and_knife_with_plate', x: 0.82, y: 0.33, size: 140, rot: 10, disc: true }));
 add(glint({ t0: S('c3', 3.6), t1: S('c3', 4.8), y: 0.35 }));
 cue(S('c3', 0.05), 'impact', -20); cue(S('c3', 0.7), 'pop', -18);
-say('c4', 'Сауна тайёр шудааст?', 62.6, 63.8); say('c4', 'Ҳа, ба фикрам. Куя, бинем!', 64.1, 66.0);
+say('c4', 'Сауна *тайёр* шудааст?', 62.6, 63.8); say('c4', 'Ҳа, ба фикрам. Куя, *бинем!*', 64.1, 66.0);
 add(emoji({ t0: at('c4', 62.7), t1: T1('c4') - 0.05, name: 'thermometer', x: 0.8, y: 0.25, size: 150, rot: 12, disc: true }));
 add(emoji({ t0: at('c4', 64.9), t1: T1('c4') - 0.05, name: 'eyes', x: 0.2, y: 0.28, size: 130, rot: -8 }));
 cue(at('c4', 62.7), 'pop', -18); cue(at('c4', 64.9), 'pop_hi', -20);
@@ -153,13 +153,13 @@ cue(at('c4', 62.7), 'pop', -18); cue(at('c4', 64.9), 'pop_hi', -20);
 // ---- 6 TO THE SAUNA: chapter 03
 add(index({ t0: S('go', 0.3), t1: T1('s5') - 0.3, n: 3, label: 'сауна' }));
 add(word({ t0: S('go', 2.2), t1: T1('go') - 0.1, text: '?°C', y: 0.2, size: 230, grad: ['#FFFFFF', '#FFD9A8'], style: 'scale', out: 'fade', sh: 0.4 }));
-say('go', 'Биёед, меравем, мебинем — чанд градус шудааст', 68.8, 72.0);
+say('go', 'Биёед, меравем, мебинем — чанд *градус* шудааст', 68.8, 72.0);
 cue(S('go', 2.2), 'impact', -20);
 add(ffBadge({ t0: S('walk2', 0.05), t1: T1('walk2') - 0.05, k: 'x2' }));
 cue(S('walk2', 0.05), 'ticks', -24);
 add(word({ t0: S('s1', 0.05), t1: T1('s1') - 0.1, text: 'САУНА', y: 0.18, size: 240, grad: ['#FFFFFF', '#F6E3BF'], style: 'wipe', out: 'fade', sh: 0.4, track: 8 }));
 add(emoji({ t0: at('s1', 78.6), t1: T1('s1'), name: 'smiling_face_with_heart-eyes', x: 0.8, y: 0.3, size: 140, rot: 10 }));
-say('s1', 'Эй, ҷонон будааст!', 77.7, 79.3);
+say('s1', 'Эй, *ҷонон* будааст!', 77.7, 79.3);
 cue(S('s1', 0.05), 'whoosh', -20); cue(at('s1', 78.6), 'pop', -18);
 add(line({ t0: S('s2', 0.1), t1: T1('s2') - 0.15, text: 'чӯби табиӣ', y: 0.19, size: 120, fam: F.serif, wt: 600, it: true }));
 add(emoji({ t0: S('s2', 0.4), t1: T1('s2') - 0.1, name: 'wood', x: 0.8, y: 0.29, size: 130, rot: 8 }));
@@ -171,7 +171,7 @@ const h94 = at('s3', 85.6);
 K.title3D({ t0: h94 - 0.1, t1: T1('s3') - 0.05, mesh: m94, anim: (lt) => { const a = spring(lt, SP.wobbly), b = E.inCubic(clamp((lt - (T1('s3') - h94 - 0.4)) / 0.35)), z = lerp(-2600, 0, E.outExpo(clamp(lt / 1.0))); return { x: 0.62, y: 0.2 + 0.01 * Math.sin(lt * 2), z, s: 0.85 * clamp(a * 1.2) * (1 - b), rx: (1 - spring(lt, SP.bouncy)) * 1.3 - 0.1, ry: Math.sin(lt * 1.4) * 0.28 - b * 1.4, rz: -0.03 }; } });
 add(emoji({ t0: h94 + 0.3, t1: T1('s3') - 0.05, name: 'fire', x: 0.2, y: 0.22, size: 150, rot: -10 }));
 add(sparkles({ t0: h94, t1: T1('s3'), x: 0.62, y: 0.2, n: 8, spread: 380, seed: 5, size: 26 }));
-say('s3', 'Ҷонон аст, ҷонон аст!', 84.1, 85.1); say('s3', 'Наваду чор градус будааст!', 85.3, 86.6);
+say('s3', '*Ҷонон* аст, *ҷонон* аст!', 84.1, 85.1); say('s3', '*Наваду* *чор* градус будааст!', 85.3, 86.6);
 cue(h94 - 0.1, 'riser', -22); cue(h94 + 0.3, 'impact', -16); cue(h94 + 0.3, 'pop', -20);
 add(pill({ t0: S('s4', 0.9), t1: T1('s4') - 0.1, text: 'ҳарорат — 94°', x: 0.5, y: 0.64, size: 44, anchor: 'center', emo: 'thermometer' }));
 add(glint({ t0: S('s4', 1.0), t1: S('s4', 2.4), y: 0.42, h: 0.2 }));
@@ -185,13 +185,13 @@ add(index({ t0: S('pool', 0.3), t1: T1('f3') - 0.3, n: 4, label: 'бассейн
 add(word({ t0: S('pool', 0.1), t1: T1('pool') - 0.2, text: 'БАССЕЙН', y: 0.18, size: 140, grad: ['#FFFFFF', '#D6F2F6'], style: 'track', track: 4, out: 'scatter', sh: 0.35, seed: 6 }));
 add(emoji({ t0: S('pool', 0.7), t1: T1('pool') - 0.1, name: 'water_wave', x: 0.82, y: 0.28, size: 140, rot: -10 }));
 add(bubbles({ t0: S('pool', 0.5), t1: T1('pool'), x: 0.6, y: 0.7, spread: 0.5, n: 10, seed: 4 }));
-say('pool', 'Марҳамат кунед, биёед!', 97.9, 99.3);
+say('pool', '*Марҳамат* кунед, биёед!', 97.9, 99.3);
 cue(S('pool', 0.1), 'whoosh_l', -20); cue(S('pool', 0.7), 'water', -18);
 add(word({ t0: at('f1', 100.75), t1: T1('f1') - 0.1, text: 'БЕҲТАРИН', y: 0.3, size: 140, fam: F.ui, wt: 900, grad: ['#FFFFFF', '#F6E3BF'], style: 'rise', stagger: 0.035, out: 'up', layer: 'behind', sh: 0.3 }));
 add(emoji({ t0: at('f1', 101.4), t1: T1('f1'), name: 'glowing_star', x: 0.82, y: 0.2, size: 130, rot: 10 }));
-say('f1', 'Беҳтарин ҷой аст!', 100.8, 101.8);
+say('f1', '*Беҳтарин* ҷой аст!', 100.8, 101.8);
 cue(at('f1', 100.75), 'impact', -18); cue(at('f1', 101.4), 'pop', -20);
-say('f2', 'Кӣ дачаи саунадор хоҳад —', 105.0, 107.1); say('f2', 'ба рақамҳои зери навор занг занед!', 107.2, 109.4); say('f2', 'Брон кунед — пешакӣ занг занед', 109.5, 111.9);
+say('f2', 'Кӣ дачаи саунадор хоҳад —', 105.0, 107.1); say('f2', 'ба *рақамҳои* зери навор занг занед!', 107.2, 109.4); say('f2', '*Брон* кунед — пешакӣ занг занед', 109.5, 111.9);
 add(ringPhone({ t0: at('f2', 107.2), t1: T1('f2') - 0.05, x: 0.8, y: 0.25 }));
 add(pill({ t0: at('f2', 107.6), t1: T1('f2') - 0.1, text: 'рақамҳо — зери навор', x: 0.5, y: 0.555, size: 42, anchor: 'center', emo: 'telephone_receiver' }));
 add(downArrows({ t0: at('f2', 107.8), t1: T1('f2') - 0.1, y: 0.585 }));
@@ -199,7 +199,7 @@ cue(at('f2', 107.2), 'pop', -18); cue(at('f2', 107.6), 'whoosh_s', -22);
 add(directBtn({ t0: S('f3', 0.2), t1: at('f3', 116.3), y: 0.22 }));
 add(word({ t0: at('f3', 116.55), t1: T1('f3') - 0.05, text: 'БИЁЕД!', y: 0.3, size: 190, fam: F.ui, wt: 900, grad: [P.gold2, P.gold], style: 'drop', stagger: 0.05, out: 'none', layer: 'behind', sh: 0.3 }));
 add(emoji({ t0: at('f3', 117.0), t1: T1('f3'), name: 'party_popper', x: 0.82, y: 0.17, size: 140, rot: 12 }));
-say('f3', 'Биёед, бинед, истироҳат кунед!', 116.6, 120.4);
+say('f3', 'Биёед, бинед, *истироҳат* кунед!', 116.6, 120.4);
 cue(S('f3', 0.2), 'pop', -18); cue(at('f3', 116.55), 'impact', -18); cue(at('f3', 117.0), 'pop', -18);
 
 // ---- 8 END CARD
@@ -212,8 +212,8 @@ add(ctaBar({ t0: END0 + 1.6, t1: DUR + 0.1, y: 0.62 }));
 add(directBtn({ t0: END0 + 2.0, t1: DUR + 0.1, y: 0.72 }));
 cue(END0, 'riser', -20); cue(END0 + 0.6, 'impact', -18); [0, 1, 2, 3].forEach((i) => cue(END0 + 0.85 + i * 0.13, 'blip', -26)); cue(END0 + 1.6, 'pop', -18); cue(END0 + 2.0, 'pop_hi', -20);
 
-SUBQ.sort((a, b) => a.t0 - b.t0).forEach((q, i, A) => { if (A[i + 1]) q.t1 = Math.min(q.t1, A[i + 1].t0 - 0.03); add(sub(q)); });
-window.SUBS = SUBQ.map((q) => [q.t0 + 0.15, q.t1, q.words.map((w) => w[0]).join(' ')]);
+SUBQ.sort((a, b) => a.t0 - b.t0).forEach((q, i, A) => { if (A[i + 1]) q.t1 = Math.min(q.t1, A[i + 1].t0 - 0.03); add(cap({ ...q, seed: i })); });
+window.SUBS = SUBQ.map((q) => [q.t0 + 0.15, q.t1, q.words.map((w) => w[0].replace(/\*/g, '')).join(' ')]);
 for (const tr of TRX) {
   const n = { whipL: 'whoosh', zoom: 'whoosh_l', slices: 'whoosh_s', sheet: 'whoosh_s', iris: 'whoosh_s', light: 'shimmer', rewind: 'rewind' }[tr.type];
   cue(tr.c - (tr.type === 'rewind' ? tr.d / 2 : 0), n, tr.type.startsWith('whip') || tr.type === 'zoom' ? -18 : tr.type === 'rewind' ? -20 : -24, tr.type === 'whipL' ? 0.4 : 0);

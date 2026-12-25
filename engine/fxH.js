@@ -296,3 +296,58 @@ export function bubbles({ t0, t1, x = 0.5, y = 0.6, spread = 0.35, n = 10, seed 
     ctx.restore();
   } };
 }
+
+// ---------------------------------------------------------------- editorial captions (replaces the template pill style)
+// Speech shown 1–3 words at a time. Plain words: Montserrat 900 caps, white with soft shadow; *marked* words: larger gold,
+// slanted, with a hand-drawn underline (Montserrat keeps Ҳ Ҷ Қ Ғ Ӣ Ӯ crisp; serif italics blur their tails). Words spring up one by one; each chunk sits slightly tilted and offset,
+// alternating left/right, so captions feel cut to the voice rather than a running ticker.
+// words: [[text, start, end], ...] — a word wrapped in *...* is an accent; a lone "—" only forces a chunk break.
+export function cap({ t0, t1, words, y = 0.73, size = 70, maxC = 19, layer = 'front', seed = 0 }) {
+  const fN = font(size, 900), fA = font(size * 1.22, 900);
+  const toks = []; let brk = false;
+  for (const [w0, s, e] of words) {
+    if (w0 === '—' || w0 === '–') { brk = true; continue; }
+    const acc = /^\*.*\*[,.!?:;]*$/.test(w0), raw = w0.replace(/\*/g, '');
+    const txt = raw.toUpperCase();
+    toks.push({ txt, s, e, acc, brk, end: /[,.!?:;]$/.test(raw) }); brk = false;
+  }
+  const chunks = []; let cur = null;
+  for (const k of toks) {
+    const len = cur ? cur.w.reduce((n, x) => n + x.txt.length + 1, 0) : 0;
+    if (!cur || k.brk || k.acc && cur.w.some((x) => x.acc) || len + k.txt.length > maxC || cur.w.at(-1).end) { cur = { w: [] }; chunks.push(cur); }
+    cur.w.push(k);
+  }
+  chunks.forEach((c, i) => {
+    c.s = c.w[0].s - 0.06; c.e = i < chunks.length - 1 ? chunks[i + 1].w[0].s - 0.06 : t1;
+    const sp = size * 0.4; let x = 0;
+    for (const w of c.w) { w.f = w.acc ? fA : fN; w.tr = 1.5; w.wd = measure(w.txt, w.f, w.tr); w.x = x; x += w.wd + sp; }
+    c.wd = x - sp; c.sc = Math.min(1, 940 / c.wd);
+    c.rot = (hash(i + 1, seed + 7) - 0.5) * 0.05; c.dx = (i % 2 ? 1 : -1) * Math.min(60, (1080 - c.wd * c.sc) / 4) * (c.w.length > 1 ? 0.6 : 1);
+  });
+  return { t0, t1, layer, draw(ctx, t) {
+    const c = chunks.find((c) => t >= c.s && t < c.e) || (t >= chunks.at(-1).s ? chunks.at(-1) : null); if (!c) return;
+    const out = E.inCubic(prog(t, c.e - 0.12, c.e)), lt0 = t - c.s;
+    ctx.save(); ctx.translate(W / 2 + c.dx, y * H - 14 * out); ctx.rotate(c.rot * (1 - 0.6 * E.outCubic(clamp(lt0 / 0.4)))); ctx.scale(c.sc, c.sc);
+    ctx.globalAlpha *= 1 - out; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    // soft ink pool behind the chunk keeps it legible on bright footage without a box
+    { const a = E.outCubic(clamp(lt0 / 0.2)), rw = c.wd * 0.62 + 120, sy = 0.42; ctx.save(); ctx.scale(1, sy); const gr = ctx.createRadialGradient(0, -size * 0.35 / sy, 0, 0, -size * 0.35 / sy, rw); gr.addColorStop(0, `rgba(0,0,0,${0.34 * a})`); gr.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = gr; ctx.fillRect(-rw, -size * 0.35 / sy - rw, rw * 2, rw * 2); ctx.restore(); }
+    c.w.forEach((w, j) => {
+      const lt = t - Math.max(c.s, w.s - 0.08); if (lt < 0) return;
+      const q = spring(lt, SP.snappy), x = w.x - c.wd / 2;
+      ctx.save(); ctx.globalAlpha *= clamp(lt / 0.08); ctx.translate(x + w.wd / 2, (1 - q) * 46); ctx.scale(0.6 + 0.4 * q, 0.6 + 0.4 * q); ctx.translate(-w.wd / 2, 0); if (w.acc) ctx.transform(1, 0, -0.16, 1, 0, 0);
+      ctx.font = w.f; ctx.letterSpacing = `${w.tr}px`;
+      ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = 5;
+      if (w.acc) {
+        const g = ctx.createLinearGradient(0, -size * 1.1, 0, size * 0.2); g.addColorStop(0, P.gold2); g.addColorStop(1, P.gold);
+        ctx.lineWidth = 8; ctx.strokeStyle = 'rgba(0,0,0,0.3)'; ctx.lineJoin = 'round'; ctx.strokeText(w.txt, 0, 8); ctx.fillStyle = g; ctx.fillText(w.txt, 0, 6);
+        // hand-drawn underline, swiped on after the word lands
+        const u = E.outCubic(clamp((lt - 0.12) / 0.3)); if (u > 0) { ctx.shadowBlur = 8; ctx.strokeStyle = P.gold2; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(4, size * 0.34); ctx.quadraticCurveTo(w.wd * 0.5, size * 0.34 + 12, 4 + (w.wd - 8) * u, size * 0.3); ctx.stroke(); }
+      } else {
+        ctx.lineWidth = 10; ctx.strokeStyle = 'rgba(0,0,0,0.25)'; ctx.lineJoin = 'round'; ctx.strokeText(w.txt, 0, 2);
+        ctx.fillStyle = '#fff'; ctx.fillText(w.txt, 0, 0);
+      }
+      ctx.restore();
+    });
+    ctx.letterSpacing = '0px'; ctx.restore();
+  } };
+}
